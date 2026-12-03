@@ -8,7 +8,7 @@ import { PFDCanvas } from './PFDCanvas'
 export const MAIN_PANEL_WIDTH = 1280
 export const MAIN_PANEL_HEIGHT = 780
 
-function CaptainLowerStrip() {
+export function CaptainLowerStrip({ compact = false }: { compact?: boolean }) {
   const onGround = useSimStore((s) => s.flight.onGround)
   const alt = useSimStore((s) => s.flight.alt)
   const parkBrk = useSimStore((s) => s.flight.parkBrk)
@@ -19,7 +19,7 @@ function CaptainLowerStrip() {
   const gearDown = onGround || alt < 1200
 
   return (
-    <div className="capt-lower-strip">
+    <div className={`capt-lower-strip ${compact ? 'capt-lower-compact' : ''}`}>
       {/* Landing Gear 3-green indicator + Brake Pressure */}
       <div className="a320-subpanel capt-aux-box">
         <div className="a320-panel-title">LDG GEAR / BRK</div>
@@ -61,7 +61,30 @@ function CaptainLowerStrip() {
   )
 }
 
-export function MainPanelContent() {
+export function MainPanelContent({ wide = false }: { wide?: boolean }) {
+  if (wide) {
+    return (
+      <div className="main-panel-wide" data-testid="main-panel">
+        <div className="main-wide-glareshield">
+          <FCU />
+          <CaptainLowerStrip compact />
+        </div>
+
+        <div className="main-wide-displays">
+          <div className="split-du-scale">
+            <PFDCanvas />
+          </div>
+          <div className="split-du-scale">
+            <NDCanvas />
+          </div>
+          <div className="split-ecam-wrap">
+            <ECAM wide />
+          </div>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="main-panel-root" data-testid="main-panel">
       <FCU />

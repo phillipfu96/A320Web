@@ -1204,3 +1204,124 @@ button {
   font-weight: 700;
   letter-spacing: 0.06em;
 }
+
+/* ---------- Phase 5: Split Cockpit Master View (2572 x 1596) ---------- */
+.split-cockpit-deck {
+  width: 2572px;
+  height: 1596px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: #1e242b;
+}
+
+.split-upper-row {
+  height: 820px;
+  min-height: 820px;
+  display: grid;
+  grid-template-columns: 1280px 1280px;
+  gap: 12px;
+}
+
+.split-pedestal-slot .pedestal-root {
+  height: 820px;
+}
+
+.main-panel-wide {
+  width: 2572px;
+  height: 764px;
+  background-color: #4d5b68;
+  border: 3px solid #11151a;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.main-wide-glareshield {
+  height: 118px;
+  min-height: 118px;
+  display: grid;
+  grid-template-columns: 1580px 1fr;
+  gap: 12px;
+}
+
+.capt-lower-compact {
+  height: 118px;
+}
+
+.capt-lower-compact .gear-tri-row {
+  padding: 2px 0;
+}
+
+.capt-lower-compact .gear-lamp {
+  width: 42px;
+  height: 36px;
+  font-size: 13px;
+}
+
+.capt-lower-compact .isis-screen {
+  padding: 4px 12px;
+  font-size: 11px;
+}
+
+.main-wide-displays {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 0 6px;
+}
+
+.split-du-scale {
+  width: 558px;
+  height: 580px;
+  flex: none;
+}
+
+.split-du-scale > .du-bezel {
+  width: 388px;
+  height: 402px;
+  transform: scale(1.42);
+  transform-origin: top left;
+}
+
+.split-ecam-wrap {
+  flex: 1;
+  height: 580px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ecam-wide-layout {
+  width: 1340px;
+  height: 560px;
+  display: grid;
+  grid-template-columns: 655px 655px;
+  grid-template-rows: 405px 1fr;
+  column-gap: 24px;
+  row-gap: 16px;
+  align-items: start;
+}
+
+.ecam-wide-layout > [data-testid='ewd-display'],
+.ecam-wide-layout > [data-testid='sd-display'] {
+  width: 446px;
+  transform: scale(1.45);
+  transform-origin: top left;
+}
+
+.ecam-wide-layout > [data-testid='ecp-panel'] {
+  grid-column: 1 / -1;
+  height: 92px;
+  justify-content: center;
+  padding: 8px 24px;
+}
+
+.ecam-wide-layout .ecp-btn {
+  height: 44px;
+  font-size: 12px;
+}

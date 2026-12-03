@@ -153,7 +153,7 @@ const FLAP_LABELS: Record<number, string> = {
   4: 'FULL',
 }
 
-export function ECAM() {
+export function ECAM({ wide = false }: { wide?: boolean }) {
   const state = useSimStore((s) => s)
   const pressEcpPage = useSimStore((s) => s.pressEcpPage)
   const pressEcpClr = useSimStore((s) => s.pressEcpClr)
@@ -185,7 +185,7 @@ export function ECAM() {
   const secondaryMemos = alerts.length > 0 ? memos : []
 
   return (
-    <div className="ecam-column" data-testid="ecam-stack">
+    <div className={wide ? 'ecam-wide-layout' : 'ecam-column'} data-testid="ecam-stack">
       {/* UPPER DU: E/WD */}
       <div className="du-bezel ecam-du" data-testid="ewd-display">
         <div className="du-label-tag">E/WD</div>

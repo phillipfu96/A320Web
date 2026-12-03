@@ -21,4 +21,6 @@
   - `src/ui/pedestal/ThrustQuadrant.tsx`: Twin A320 thrust levers with individual & synced `REV`/`IDLE`/`CL`/`FLX`/`TOGA` detents, `ENG MASTER 1/2` switches with `FIRE`/`FAULT` lights, `ENG MODE` selector (`CRANK`/`NORM`/`IGN/START`), `SPEEDBRAKE`, `FLAPS` (`0-FULL`), and `PARK BRK` rotary handle.
   - `src/ui/pedestal/MCDU.tsx`: 14-line x 24-column CRT display (dark when unpowered), `LSK 1L-6L` / `1R-6R`, full numeric & alpha keypads, working scratchpad (`CLR` / `FORMAT ERROR`), and operational `INIT`, `F-PLN` (waypoint insert/delete/constraints + scroll), `PERF`, and `PROG` pages.
   - `src/ui/pedestal/PedestalPanel.tsx` & `src/ui/__tests__/pedestal.test.tsx`: Full Pedestal assembly + Vitest suite covering engine start from pedestal and MCDU flight-plan/performance editing.
-- [ ] Phase 5: `SPLIT VIEW`, responsiveness polish, full verification, and final push
+- [x] Phase 5: `SPLIT VIEW`, responsiveness polish, full verification, and final push
+  - `src/ui/SplitCockpitView.tsx` & wide `MainPanelContent` / `ECAM` layout: Simultaneous `100vw x 100vh` cockpit view combining Overhead (`1280x820`), Pedestal & MCDU (`1280x820`), and edge-to-edge Main Instrument Deck (`FCU`, `EFIS`, `PFD`, `ND`, `E/WD`, `SD`, `ECP`) with zero scrollbars and zero overlap.
+  - `src/ui/__tests__/splitViewE2E.test.tsx`: Full end-to-end Vitest integration test (Cold & Dark -> Overhead BAT/Fuel/ADIRS/APU -> Pedestal Engine Start -> Flaps/Park Brake -> TOGA Takeoff -> AP1 + A/THR climb) plus live browser verification across all 4 views at `1280x800`.
