@@ -1,16 +1,9 @@
 import { TopBar } from './ui/components/TopBar'
 import { MainPanel } from './ui/mainpanel/MainPanel'
 import { OverheadPanel } from './ui/overhead/OverheadPanel'
+import { PedestalPanel } from './ui/pedestal/PedestalPanel'
 import { useSimLoop } from './ui/useSimLoop'
 import { useSimStore } from './ui/useSimStore'
-
-function PendingPanel({ title }: { title: string }) {
-  return (
-    <div className="pending-panel" data-testid={`pending-${title}`}>
-      <span>{title}</span>
-    </div>
-  )
-}
 
 export function App() {
   useSimLoop()
@@ -22,7 +15,7 @@ export function App() {
       <main className="cockpit-viewport">
         {view === 'OVERHEAD' && <OverheadPanel />}
         {(view === 'MAIN' || view === 'SPLIT') && <MainPanel />}
-        {view === 'PEDESTAL' && <PendingPanel title="PEDESTAL" />}
+        {view === 'PEDESTAL' && <PedestalPanel />}
       </main>
     </div>
   )

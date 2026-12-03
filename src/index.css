@@ -823,3 +823,384 @@ button {
   height: 3.5px;
   display: block;
 }
+
+/* ---------- Pedestal Panel: MCDU, RMP & Thrust Quadrant ---------- */
+.pedestal-root {
+  width: 1280px;
+  height: 780px;
+  display: grid;
+  grid-template-columns: 510px 1fr;
+  gap: 10px;
+  padding: 8px;
+  background-color: #3c4854;
+  border: 3px solid #11151a;
+}
+
+.pedestal-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+/* MCDU Chassis */
+.mcdu-chassis {
+  flex: 1;
+  background-color: #4d5b68;
+  border: 3px solid #151b22;
+  outline: 1px solid #6b7c8e;
+  outline-offset: -4px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 7px;
+}
+
+.mcdu-upper {
+  display: grid;
+  grid-template-columns: 32px 1fr 32px;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.mcdu-lsk-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 26px 0 22px;
+}
+
+.mcdu-lsk-btn {
+  width: 30px;
+  height: 22px;
+  background-color: #161c23;
+  border: 1px solid #384452;
+  color: #f0f4f8;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.mcdu-lsk-btn:hover,
+.mcdu-func-key:hover,
+.mcdu-key:hover {
+  background-color: #27323e;
+}
+
+.mcdu-crt {
+  height: 274px;
+  background-color: #05070a;
+  border: 3px solid #11151a;
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: var(--font-cockpit);
+}
+
+.mcdu-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  white-space: pre;
+}
+
+.mcdu-title-line {
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #f0f4f8;
+  letter-spacing: 0.08em;
+}
+
+.mcdu-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.mcdu-lbl-line {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #b8c6d4;
+  letter-spacing: 0.04em;
+}
+
+.mcdu-val-line {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.mcdu-scratchpad {
+  border-top: 1px solid #232c36;
+  padding-top: 2px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.mcdu-func-bar {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+}
+
+.mcdu-func-key {
+  height: 28px;
+  background-color: #181f27;
+  border: 1px solid #364350;
+  color: #f0f4f8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.mcdu-func-key.active {
+  border-color: #00e5ff;
+  color: #00e5ff;
+}
+
+.mcdu-keypads {
+  display: grid;
+  grid-template-columns: 146px 1fr;
+  gap: 10px;
+}
+
+.mcdu-num-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.mcdu-alpha-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+
+.mcdu-key {
+  height: 31px;
+  background-color: #151b22;
+  border: 1px solid #33404e;
+  color: #f0f4f8;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mcdu-num-key {
+  height: 46px;
+  font-size: 12.5px;
+}
+
+.mcdu-clr-key {
+  border-color: #ffaa00;
+  color: #ffaa00;
+}
+
+/* Radio Management Panel (RMP) */
+.rmp-panel {
+  height: 112px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.rmp-windows {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rmp-freq-box {
+  flex: 1;
+  background-color: #05070a;
+  border: 1px solid #11151a;
+  padding: 4px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rmp-freq-box small {
+  font-size: 8.5px;
+  color: #a8b6c4;
+}
+
+.rmp-freq-box span {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffaa00;
+  letter-spacing: 0.08em;
+}
+
+.rmp-xfer {
+  padding: 2px 8px;
+  background-color: #1b222a;
+  border: 1px solid #3a4754;
+  font-size: 12px;
+  color: #00e5ff;
+}
+
+.rmp-xpdr-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  padding: 3px 8px;
+  background-color: #161c23;
+  border: 1px solid #2b3440;
+}
+
+.rmp-xpdr-row b {
+  color: #00ff41;
+}
+
+/* Thrust Quadrant Column */
+.pedestal-quadrant {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tq-throttles-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tq-throttle-body {
+  display: grid;
+  grid-template-columns: 112px 1fr 112px;
+  gap: 10px;
+  align-items: center;
+}
+
+.tq-detent-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tq-col-hdr {
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  color: #f0f4f8;
+  letter-spacing: 0.06em;
+}
+
+.tq-detent-btn {
+  height: 34px;
+  background-color: #181f27;
+  border: 1px solid #313d4a;
+  color: #cfd8e2;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.tq-detent-btn.active,
+.tq-both-btn.active,
+.tq-pos-btn.active {
+  background-color: #162b36;
+  border-color: #00e5ff;
+  color: #00e5ff;
+}
+
+.tq-svg-gate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.tq-both-strip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tq-both-lbl {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #dce4ec;
+}
+
+.tq-both-btn {
+  height: 24px;
+  padding: 0 9px;
+  background-color: #171e26;
+  border: 1px solid #313d4a;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #d6dfe8;
+}
+
+.tq-engstart-box {
+  padding-bottom: 10px;
+}
+
+.tq-engstart-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 4px 12px;
+}
+
+.eng-master-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.eng-master-lever {
+  padding: 0;
+}
+
+.tq-bottom-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.tq-lever-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.tq-vert-btns {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 4px;
+}
+
+.tq-pos-btn {
+  height: 26px;
+  background-color: #181f27;
+  border: 1px solid #313d4a;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #dce4ec;
+}
+
+.park-brk-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.park-brk-status {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}

@@ -17,5 +17,8 @@
   - `src/ui/mainpanel/NDCanvas.tsx`: 60 FPS Canvas 2D ND supporting `ARC`, `NAV`, and `PLAN` modes, green route `LEVC -> CLS -> VILNA -> LEBL`, cyan HDG vector, wind arrow, `GS`/`TAS` readout, and EFIS waypoint/airport/constraint overlays.
   - `src/ui/mainpanel/ECAM.tsx` & `SdSynoptics.tsx`: Upper E/WD (N1/EGT SVG arcs, N2, FF, FOB, Flaps/Slats, dynamic red/amber checklists + green memos), Lower SD (`ENG`, `BLEED`, `ELEC`, `HYD`, `FUEL`, `APU`, `STS`), and physical `ECP` button strip.
   - `src/ui/__tests__/mainpanel.test.tsx`: Vitest coverage for DU power rules, FCU/EFIS controls, dynamic ECAM checklists, SD page switching, and `CLR`.
-- [ ] Phase 4: `PedestalPanel` (Thrust Quadrant + functional MCDU)
+- [x] Phase 4: `PedestalPanel` (Thrust Quadrant + functional MCDU)
+  - `src/ui/pedestal/ThrustQuadrant.tsx`: Twin A320 thrust levers with individual & synced `REV`/`IDLE`/`CL`/`FLX`/`TOGA` detents, `ENG MASTER 1/2` switches with `FIRE`/`FAULT` lights, `ENG MODE` selector (`CRANK`/`NORM`/`IGN/START`), `SPEEDBRAKE`, `FLAPS` (`0-FULL`), and `PARK BRK` rotary handle.
+  - `src/ui/pedestal/MCDU.tsx`: 14-line x 24-column CRT display (dark when unpowered), `LSK 1L-6L` / `1R-6R`, full numeric & alpha keypads, working scratchpad (`CLR` / `FORMAT ERROR`), and operational `INIT`, `F-PLN` (waypoint insert/delete/constraints + scroll), `PERF`, and `PROG` pages.
+  - `src/ui/pedestal/PedestalPanel.tsx` & `src/ui/__tests__/pedestal.test.tsx`: Full Pedestal assembly + Vitest suite covering engine start from pedestal and MCDU flight-plan/performance editing.
 - [ ] Phase 5: `SPLIT VIEW`, responsiveness polish, full verification, and final push
