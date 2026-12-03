@@ -293,3 +293,533 @@ button {
   letter-spacing: 0.08em;
   color: #f0f4f8;
 }
+
+/* ---------- Main Panel, Glareshield (FCU + EFIS), DUs & ECAM ---------- */
+.main-panel-root {
+  width: 1280px;
+  height: 780px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  background-color: #4d5b68;
+  border: 3px solid #11151a;
+}
+
+.glareshield-bar {
+  height: 118px;
+  min-height: 118px;
+  display: grid;
+  grid-template-columns: 108px 362px 1fr;
+  gap: 6px;
+  background-color: #3c4854;
+  border: 2px solid #1e242b;
+  padding: 5px 6px;
+}
+
+.glareshield-warn-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 2px;
+  background-color: #262f38;
+  border: 1px solid #151b21;
+}
+
+.master-lamp {
+  height: 44px;
+  border: 2px solid #2b3440;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+}
+
+.efis-panel {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 6px;
+  background-color: #43505e;
+  border: 1px solid #1e242b;
+  padding: 4px 6px;
+}
+
+.efis-baro-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  border-right: 1px solid rgba(240, 244, 248, 0.25);
+  padding-right: 5px;
+}
+
+.fcu-small-lbl {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #f0f4f8;
+  text-transform: uppercase;
+}
+
+.fcu-lcd {
+  height: 22px;
+  width: 100%;
+  background-color: #05070a;
+  border: 1px solid #11151a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0 4px;
+}
+
+.efis-qnh-lcd {
+  width: 78px;
+}
+
+.fcu-managed-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  flex: none;
+}
+
+.efis-baro-btns,
+.efis-fd-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.efis-filters-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.efis-filter-strip {
+  display: flex;
+  justify-content: space-around;
+  gap: 4px;
+}
+
+.efis-selectors-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.efis-sel-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.efis-pill-strip {
+  display: flex;
+  gap: 2px;
+}
+
+.efis-sel-btn {
+  height: 20px;
+  padding: 0 5px;
+  font-size: 9px;
+  font-weight: 700;
+  background-color: #1c232b;
+  border: 1px solid #2e3844;
+  color: #c8d4e0;
+}
+
+.efis-sel-btn.selected {
+  background-color: #142a34;
+  border-color: #00e5ff;
+  color: #00e5ff;
+}
+
+.fcu-panel {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 5px;
+  background-color: #43505e;
+  border: 1px solid #1e242b;
+  padding: 4px 6px;
+}
+
+.fcu-channel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #384450;
+  border: 1px solid #222a33;
+  padding: 3px 4px;
+}
+
+.fcu-chan-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #f0f4f8;
+}
+
+.fcu-chan-sub {
+  font-size: 8px;
+  color: #cad5e0;
+}
+
+.fcu-knob-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fcu-knob-svg-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fcu-step-btn {
+  width: 20px;
+  height: 20px;
+  background-color: #1b222a;
+  border: 1px solid #303b47;
+  color: #f0f4f8;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+.fcu-step-btn:hover,
+.fcu-pp-btn:hover,
+.ecp-btn:hover {
+  background-color: #293440;
+}
+
+.fcu-pushpull-row {
+  display: flex;
+  gap: 3px;
+  width: 100%;
+}
+
+.fcu-pp-btn {
+  flex: 1;
+  height: 17px;
+  padding: 0 4px;
+  background-color: #1a2128;
+  border: 1px solid #323e4b;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #dce4ec;
+}
+
+.fcu-ap-cluster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  gap: 3px;
+  padding: 2px;
+}
+
+.fcu-ap-pair {
+  display: flex;
+  gap: 3px;
+}
+
+.fcu-pb {
+  width: 38px;
+  height: 26px;
+  background-color: #141920;
+  border: 1px solid #2d3844;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 2px;
+}
+
+.fcu-pb-wide {
+  width: 52px;
+}
+
+.fcu-pb-bars {
+  width: 72%;
+  height: 3.5px;
+  display: block;
+}
+
+.fcu-pb-label {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #f0f4f8;
+}
+
+.fcu-alt-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.fcu-alt-step-toggle {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  height: 13px;
+  padding: 0 3px;
+  font-size: 7.5px;
+  font-weight: 700;
+  background-color: #1b222a;
+  border: 1px solid #475666;
+  color: #00e5ff;
+}
+
+/* Lower Instrument Deck */
+.main-instrument-deck {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 790px 1fr;
+  gap: 10px;
+}
+
+.capt-du-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.capt-du-pair {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.du-bezel {
+  background-color: #1e242b;
+  border: 3px solid #11151a;
+  outline: 1px solid #5d6d7e;
+  outline-offset: -4px;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.du-label-tag {
+  width: 100%;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #a8b6c4;
+  text-align: left;
+  padding: 0 2px 2px;
+}
+
+.du-canvas {
+  display: block;
+  background-color: #05070a;
+  border: 1px solid #0d1218;
+}
+
+.capt-lower-strip {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.capt-aux-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.gear-tri-row {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 6px 0;
+}
+
+.gear-lamp {
+  width: 48px;
+  height: 46px;
+  background-color: #090d12;
+  border: 1px solid #2b3440;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.gear-lamp small {
+  font-size: 8.5px;
+  color: #cfd8e2;
+}
+
+.capt-brk-readout {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 10px;
+  background-color: #141a20;
+  border: 1px solid #2b3440;
+  font-size: 10.5px;
+}
+
+.isis-screen {
+  flex: 1;
+  background-color: #05070a;
+  border: 1px solid #11151a;
+  padding: 8px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  font-size: 11.5px;
+}
+
+.isis-screen > div {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ECAM Stack (E/WD + SD + ECP) */
+.ecam-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ecam-du {
+  width: 100%;
+}
+
+.ecam-crt-off {
+  width: 430px;
+  height: 236px;
+  background-color: #05070a;
+  border: 1px solid #0d1218;
+}
+
+.ewd-crt {
+  width: 430px;
+  height: 242px;
+  background-color: #05070a;
+  border: 1px solid #0d1218;
+  display: flex;
+  flex-direction: column;
+}
+
+.ewd-msg-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 62% 38%;
+  padding: 3px 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.22;
+  overflow: hidden;
+}
+
+.ewd-msg-left {
+  border-right: 1px solid #708090;
+  padding-right: 6px;
+}
+
+.ewd-msg-right {
+  padding-left: 8px;
+}
+
+.sd-crt {
+  width: 430px;
+  height: 236px;
+  background-color: #05070a;
+  border: 1px solid #0d1218;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sd-footer {
+  height: 20px;
+  border-top: 1px solid #5a6878;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #f0f4f8;
+}
+
+.ecp-panel {
+  background-color: #3c4854;
+  border: 2px solid #1e242b;
+  padding: 5px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ecp-title {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #dce4ec;
+  text-align: center;
+}
+
+.ecp-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.ecp-btn {
+  flex: 1;
+  height: 32px;
+  background-color: #141a21;
+  border: 1px solid #2e3946;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #f0f4f8;
+}
+
+.ecp-clr-btn {
+  border-color: #5b6a7a;
+}
+
+.ecp-led {
+  width: 68%;
+  height: 3.5px;
+  display: block;
+}

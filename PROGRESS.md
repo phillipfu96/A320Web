@@ -11,6 +11,11 @@
   - `src/ui/useSimLoop.ts` drives the store at 10 Hz; `App.tsx` boots straight into the cockpit.
   - `src/ui/__tests__/overhead.test.tsx`: TopBar actions, Cold & Dark -> APU AVAIL through overhead clicks, IR alignment light, fire guard logic.
   - `vite.config.ts` `base` aligned with the GitHub repo name (`/A320Web/`).
-- [ ] Phase 3: `MainPanel` (FCU, EFIS, PFD, ND, ECAM E/WD + SD + ECP)
+- [x] Phase 3: `MainPanel` (FCU, EFIS, PFD, ND, ECAM E/WD + SD + ECP)
+  - `src/ui/mainpanel/FCU.tsx`: Glareshield with Master Warn/Caution lamps, EFIS (`QNH/STD`, `FD`, `LS`, `CSTR`/`WPT`/`ARPT`, ND `ARC`/`NAV`/`PLAN` & `10-320 NM`), and FCU (`SPD`, `HDG`, `ALT` 100/1000, `V/S` amber 7-segment windows, Managed vs Selected push/pull, `AP1`, `AP2`, `A/THR`, `LOC`, `EXPED`, `APPR`).
+  - `src/ui/mainpanel/PFDCanvas.tsx`: 60 FPS Canvas 2D PFD with 5-column FMA, attitude horizon + pitch ladder + FD bars (`ATT` red flag when unaligned), IAS tape + `V1`/`VR`/`V2` bugs, ALT tape + VSI, and HDG tape (`HDG` red flag when unaligned).
+  - `src/ui/mainpanel/NDCanvas.tsx`: 60 FPS Canvas 2D ND supporting `ARC`, `NAV`, and `PLAN` modes, green route `LEVC -> CLS -> VILNA -> LEBL`, cyan HDG vector, wind arrow, `GS`/`TAS` readout, and EFIS waypoint/airport/constraint overlays.
+  - `src/ui/mainpanel/ECAM.tsx` & `SdSynoptics.tsx`: Upper E/WD (N1/EGT SVG arcs, N2, FF, FOB, Flaps/Slats, dynamic red/amber checklists + green memos), Lower SD (`ENG`, `BLEED`, `ELEC`, `HYD`, `FUEL`, `APU`, `STS`), and physical `ECP` button strip.
+  - `src/ui/__tests__/mainpanel.test.tsx`: Vitest coverage for DU power rules, FCU/EFIS controls, dynamic ECAM checklists, SD page switching, and `CLR`.
 - [ ] Phase 4: `PedestalPanel` (Thrust Quadrant + functional MCDU)
 - [ ] Phase 5: `SPLIT VIEW`, responsiveness polish, full verification, and final push

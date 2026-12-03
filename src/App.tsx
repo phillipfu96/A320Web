@@ -1,4 +1,5 @@
 import { TopBar } from './ui/components/TopBar'
+import { MainPanel } from './ui/mainpanel/MainPanel'
 import { OverheadPanel } from './ui/overhead/OverheadPanel'
 import { useSimLoop } from './ui/useSimLoop'
 import { useSimStore } from './ui/useSimStore'
@@ -19,8 +20,8 @@ export function App() {
     <div className="cockpit-shell">
       <TopBar />
       <main className="cockpit-viewport">
-        {(view === 'OVERHEAD' || view === 'SPLIT') && <OverheadPanel />}
-        {view === 'MAIN' && <PendingPanel title="MAIN PANEL" />}
+        {view === 'OVERHEAD' && <OverheadPanel />}
+        {(view === 'MAIN' || view === 'SPLIT') && <MainPanel />}
         {view === 'PEDESTAL' && <PendingPanel title="PEDESTAL" />}
       </main>
     </div>
