@@ -1,32 +1,19 @@
-# React + TypeScript + Vite
+# MiniA320 Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Simulador web interactivo de sistemas y procedimientos del Airbus A320 (Cold & Dark hasta arranque de motores y operación básica), construido con **Vite + React + TypeScript + Zustand**.
 
-Currently, two official plugins are available:
+## Arquitectura
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- `src/sim/` — Simulación de sistemas en TypeScript puro + store en Zustand (sin dependencias de React/DOM).
+- `src/ui/` — Interfaz de cabina estilo Airbus (`overhead/`, `mainpanel/`, `pedestal/`).
+- [SPEC.md](./SPEC.md) — Especificación técnica y fases del proyecto.
+- [PROGRESS.md](./PROGRESS.md) — Estado actual del desarrollo.
 
-## React Compiler
+## Scripts
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev      # Servidor de desarrollo
+npm run test     # Tests unitarios (Vitest)
+npm run build    # Type-check + build de producción
 ```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
