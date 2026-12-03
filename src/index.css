@@ -1,3 +1,22 @@
+:root {
+  --a320-panel-primary: #4d5b68;
+  --a320-panel-sub: #3c4854;
+  --a320-bezel-outer: #1e242b;
+  --a320-chassis-dark: #11151a;
+  --a320-border-line: #2b3440;
+  --a320-crt-bg: #05070a;
+
+  /* ARINC 429 Colors */
+  --arinc-green: #00ff41;
+  --arinc-cyan: #00e5ff;
+  --arinc-amber: #ffaa00;
+  --arinc-red: #ff2a2a;
+  --arinc-magenta: #ff44ff;
+  --arinc-white: #f0f4f8;
+
+  --font-cockpit: 'JetBrains Mono', 'Consolas', ui-monospace, monospace;
+}
+
 *,
 *::before,
 *::after {
@@ -9,7 +28,262 @@
 html,
 body,
 #root {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--a320-chassis-dark);
+  color: var(--arinc-white);
+  font-family: var(--font-cockpit);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: var(--font-cockpit);
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+.cockpit-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--a320-bezel-outer);
+}
+
+.cockpit-viewport {
+  flex: 1;
+  width: 100%;
+  height: calc(100vh - 36px);
+  overflow: auto;
+  background-color: var(--a320-bezel-outer);
+}
+
+/* TopBar fixed 36px industrial strip */
+.topbar {
+  height: 36px;
+  min-height: 36px;
+  max-height: 36px;
+  width: 100%;
+  background-color: #11151a;
+  border-bottom: 1px solid #2b3440;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+}
+
+.topbar-group {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.topbar-sep {
+  width: 1px;
+  height: 20px;
+  background-color: #2b3440;
+  margin: 0 2px;
+}
+
+.topbar-btn {
+  height: 24px;
+  padding: 0 7px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background-color: #1e242b;
+  border: 1px solid #2b3440;
+  color: #b8c4d0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.topbar-btn:hover {
+  background-color: #29323c;
+  color: #f0f4f8;
+}
+
+.topbar-btn.active-view {
+  background-color: #3c4854;
+  border-color: #00e5ff;
+  color: #00e5ff;
+}
+
+.topbar-btn.active-preset {
+  background-color: #26332c;
+  border-color: #00ff41;
+  color: #00ff41;
+}
+
+.topbar-btn.failure-btn {
+  border-color: #3b2626;
+}
+
+.topbar-btn.failure-active {
+  background-color: #381214;
+  border-color: #ff2a2a;
+  color: #ff2a2a;
+}
+
+.failure-led {
+  width: 6px;
+  height: 6px;
+  background-color: #3a4450;
+  display: inline-block;
+}
+
+.failure-led.on {
+  background-color: #ff2a2a;
+}
+
+.sim-rate-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0 6px;
+  color: #00ff41;
+}
+
+.sim-rate-badge.paused {
+  color: #ffaa00;
+}
+
+/* Airbus Subpanel Frame Styling */
+.a320-subpanel {
+  background-color: #4d5b68;
+  border: 2px solid #1e242b;
+  outline: 1px solid #677786;
+  outline-offset: -3px;
+  padding: 6px 8px 8px;
+  position: relative;
+}
+
+.a320-subpanel-dark {
+  background-color: #3c4854;
+}
+
+.a320-panel-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f0f4f8;
+  text-align: center;
+  border-bottom: 1px solid rgba(240, 244, 248, 0.35);
+  padding-bottom: 3px;
+  margin-bottom: 6px;
+}
+
+.a320-screw {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #262e36;
+  border: 1px solid #151a1f;
+}
+
+/* ---------- Overhead panel ---------- */
+.cockpit-viewport {
+  overflow: hidden;
+}
+
+.ovh-panel {
+  width: 1280px;
+  height: 820px;
+  display: grid;
+  grid-template-columns: 330px 1fr 250px;
+  gap: 8px;
+  padding: 8px;
+  background-color: #3c4854;
+  border: 3px solid #11151a;
+}
+
+.ovh-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ovh-split {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.ovh-row {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 8px;
+  padding: 4px 2px;
+}
+
+/* White synoptic flow line joining the buttons of a row */
+.ovh-flow::before {
+  content: '';
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 26px;
+  height: 0;
+  border-top: 2px solid rgba(240, 244, 248, 0.85);
+  z-index: 0;
+}
+
+.ovh-row > * {
+  position: relative;
+  z-index: 1;
+}
+
+.ovh-ctl {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.ovh-ctl-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #f0f4f8;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ovh-pos-label {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #d6dfe8;
+  text-align: left;
+  padding: 0 1px;
+}
+
+.pending-panel {
   width: 100%;
   height: 100%;
-  background-color: #1e242b;
+  background-color: #4d5b68;
+  border: 3px solid #11151a;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #f0f4f8;
 }

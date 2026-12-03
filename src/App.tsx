@@ -1,21 +1,29 @@
-export function App() {
+import { TopBar } from './ui/components/TopBar'
+import { OverheadPanel } from './ui/overhead/OverheadPanel'
+import { useSimLoop } from './ui/useSimLoop'
+import { useSimStore } from './ui/useSimStore'
+
+function PendingPanel({ title }: { title: string }) {
   return (
-    <main
-      style={{
-        minHeight: '100vh',
-        backgroundColor: '#1e242b',
-        color: '#e6edf3',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
-        letterSpacing: '0.08em',
-        fontSize: '1.125rem',
-        userSelect: 'none',
-      }}
-    >
-      MINIA320 — READY FOR OVERNIGHT BUILD
-    </main>
+    <div className="pending-panel" data-testid={`pending-${title}`}>
+      <span>{title}</span>
+    </div>
+  )
+}
+
+export function App() {
+  useSimLoop()
+  const view = useSimStore((s) => s.activeView)
+
+  return (
+    <div className="cockpit-shell">
+      <TopBar />
+      <main className="cockpit-viewport">
+        {(view === 'OVERHEAD' || view === 'SPLIT') && <OverheadPanel />}
+        {view === 'MAIN' && <PendingPanel title="MAIN PANEL" />}
+        {view === 'PEDESTAL' && <PendingPanel title="PEDESTAL" />}
+      </main>
+    </div>
   )
 }
 
